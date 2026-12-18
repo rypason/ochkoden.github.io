@@ -108,10 +108,10 @@ button:hover {
 <body>
 <h1>Очкоден играет в Доту, а батя пришёл пиздить</h1>
 <div id="game-container">
-  <img id="bg" src="imagine_images/pEhWH.jpg" alt="Комната">
-  <img id="nerd" src="imagine_images/nerd.png" alt="Очкоден">
-  <img id="dad" src="imagine_images/dad.png" alt="Батя">
-  <img id="punch" src="imagine_images/punch.png" alt="Удар">
+  <img id="bg" src="room.jpg" alt="Комната">
+  <img id="nerd" src="nerd.png" alt="Очкоден">
+  <img id="dad" src="dad.png" alt="Батя">
+  <img id="punch" src="punch.png" alt="Удар">
 </div>
 <div id="ui">
   <div id="score">Золото: 0 | Время: 0с</div>
@@ -183,7 +183,7 @@ function startGame() {
 function enterDad() {
   dadHere = true;
   message.textContent = 'БАЛЯ! Батя зашёл в комнату! Уворачивайся стрелками!';
-  dad.style.left = '480px'; // Move to the nerd
+  dad.style.left = '480px';
   setTimeout(() => {
     if (gameRunning) startPunching();
   }, 2000);
@@ -210,7 +210,6 @@ function doPunch() {
   message.textContent = dodgeDirection === 'left' ? '← УВОРАЧИВАЙСЯ ВЛЕВО!' : '→ УВОРАЧИВАЙСЯ ВПРАВО!';
   message.style.color = '#ff4444';
 
-  // Show punch effect near nerd
   punch.style.display = 'block';
   punch.style.left = '250px';
   punch.style.bottom = '200px';
@@ -218,7 +217,6 @@ function doPunch() {
   setTimeout(() => {
     punch.style.display = 'none';
     if (dodgeWindow && gameRunning) {
-      // Missed dodge
       takeHit();
     }
     dodgeWindow = false;
@@ -226,7 +224,7 @@ function doPunch() {
     if (gameRunning && health > 0) {
       schedulePunch();
     }
-  }, 800); // Time to dodge
+  }, 800);
 }
 
 function takeHit() {
@@ -266,11 +264,10 @@ document.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
     if ((dodgeDirection === 'left' && (key === 'arrowleft' || key === 'a')) ||
         (dodgeDirection === 'right' && (key === 'arrowright' || key === 'd'))) {
-      // Successful dodge
       dodgeWindow = false;
       message.textContent = 'Увернулся! Батя промахнулся!';
       message.style.color = '#44ff44';
-      gold += 10; // Bonus
+      gold += 10;
       updateUI();
     }
   }
@@ -279,7 +276,6 @@ document.addEventListener('keydown', (e) => {
 startBtn.addEventListener('click', startGame);
 restartBtn.addEventListener('click', startGame);
 
-// Initial
 updateUI();
 </script>
 </body>

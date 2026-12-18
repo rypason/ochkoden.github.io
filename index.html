@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Очкоден в Доте vs Батя</title>
 <style>
 body {
@@ -13,116 +14,72 @@ body {
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+  user-select: none;
 }
 #game-container {
   position: relative;
-  width: 900px;
-  height: 600px;
-  background: #333;
+  width: 100%;
+  max-width: 900px;
+  height: 60vw;
+  max-height: 600px;
+  background: #222;
   overflow: hidden;
-  border: 4px solid #555;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  border: 4px solid #444;
+  box-shadow: 0 0 30px rgba(0,0,0,0.7);
+  border-radius: 12px;
 }
-#bg {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-#nerd {
-  position: absolute;
-  width: 450px;
-  left: 80px;
-  bottom: 40px;
-  z-index: 10;
-  transition: transform 0.1s;
-}
-#dad {
-  position: absolute;
-  width: 350px;
-  left: 900px;
-  bottom: 20px;
-  z-index: 15;
-  transition: left 1.5s ease-out;
-}
-#punch {
-  position: absolute;
-  width: 200px;
-  display: none;
-  z-index: 20;
-  pointer-events: none;
-}
-#ui {
-  margin-top: 10px;
-  text-align: center;
-  width: 900px;
-}
-#health-bar {
-  width: 300px;
-  height: 25px;
-  background: #333;
-  border: 2px solid #fff;
-  margin: 10px auto;
-  position: relative;
-}
-#health-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(to right, #ff3333, #ffaa00);
-  transition: width 0.3s;
-}
-#message {
-  font-size: 24px;
-  min-height: 40px;
-  margin: 10px 0;
-  font-weight: bold;
-  text-shadow: 2px 2px 4px #000;
-}
-#score {
-  font-size: 20px;
-}
-button {
-  padding: 10px 20px;
-  font-size: 18px;
-  background: #ff4444;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin: 5px;
-}
-button:hover {
-  background: #ff6666;
-}
-.shake {
-  animation: shake 0.3s;
-}
+#bg { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+#nerd { position: absolute; width: 48%; left: 8%; bottom: 4%; z-index: 10; transition: transform 0.1s; }
+#dad { position: absolute; width: 38%; left: 105%; bottom: 1%; z-index: 15; transition: left 1.2s ease-out; }
+#punch { position: absolute; width: 28%; display: none; z-index: 20; pointer-events: none; }
+#ui { margin-top: 12px; text-align: center; width: 100%; max-width: 900px; }
+#health-bar { width: 85%; max-width: 320px; height: 28px; background: #222; border: 2px solid #fff; margin: 8px auto; border-radius: 6px; overflow: hidden; }
+#health-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff2222, #ff8800); transition: width 0.25s; }
+#message { font-size: 22px; min-height: 48px; margin: 8px 0; font-weight: bold; text-shadow: 2px 2px 6px #000; }
+#score { font-size: 18px; margin-bottom: 4px; }
+button { padding: 14px 22px; font-size: 17px; background: #e53935; color: white; border: none; border-radius: 10px; margin: 4px; touch-action: manipulation; font-weight: bold; }
+button:active { transform: scale(0.96); background: #ff5252; }
+.mobile-controls { display: flex; justify-content: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.mobile-controls button { min-width: 110px; padding: 16px 8px; font-size: 16px; }
+.shake { animation: shake 0.35s; }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-15px); }
-  75% { transform: translateX(15px); }
+  20% { transform: translateX(-20px); }
+  40% { transform: translateX(18px); }
+  60% { transform: translateX(-12px); }
+  80% { transform: translateX(8px); }
 }
 .hidden { display: none; }
+@media (max-width: 600px) {
+  #message { font-size: 16px; }
+  h1 { font-size: 17px; text-align: center; margin: 8px 0; }
+}
 </style>
 </head>
 <body>
 <h1>Очкоден играет в Доту, а батя пришёл пиздить</h1>
 <div id="game-container">
-  <img id="bg" src="room.jpg" alt="Комната">
-  <img id="nerd" src="nerd.png" alt="Очкоден">
-  <img id="dad" src="dad.png" alt="Батя">
-  <img id="punch" src="punch.png" alt="Удар">
+  <img id="bg" src="room.jpg">
+  <img id="nerd" src="nerd.png">
+  <img id="dad" src="dad.png">
+  <img id="punch" src="punch.png">
 </div>
 <div id="ui">
-  <div id="score">Золото: 0 | Время: 0с</div>
+  <div id="score">Золото: 0 | Комбо: x1 | Время: 0с</div>
   <div id="health-bar"><div id="health-fill"></div></div>
   <div id="health-text">Здоровье: 100%</div>
-  <div id="message">Нажимай ПРОБЕЛ чтобы фармить в Доте! Батя скоро придёт...</div>
+  <div id="message">Жми ФАРМ чтобы катать Доту!</div>
   <div>
-    <button id="start-btn">Начать игру</button>
-    <button id="restart-btn" class="hidden">Заново</button>
+    <button id="start-btn">НАЧАТЬ</button>
+    <button id="restart-btn" class="hidden">ЕЩЁ РАЗ</button>
   </div>
-  <p>Управление: ПРОБЕЛ - фармить | ← → или A/D - уворачиваться от ударов бати</p>
+  <div class="mobile-controls">
+    <button id="farm-btn">ФАРМ</button>
+    <button id="left-btn">← ВЛЕВО</button>
+    <button id="right-btn">ВПРАВО →</button>
+  </div>
 </div>
 
 <script>
@@ -135,146 +92,161 @@ const healthFill = document.getElementById('health-fill');
 const healthText = document.getElementById('health-text');
 const startBtn = document.getElementById('start-btn');
 const restartBtn = document.getElementById('restart-btn');
+const farmBtn = document.getElementById('farm-btn');
+const leftBtn = document.getElementById('left-btn');
+const rightBtn = document.getElementById('right-btn');
 
-let health = 100;
-let gold = 0;
-let time = 0;
-let gameRunning = false;
-let dadHere = false;
-let punchTimer = null;
-let gameTimer = null;
-let dodgeWindow = false;
-let dodgeDirection = null;
+let health = 100, gold = 0, time = 0, combo = 1;
+let gameRunning = false, dadHere = false, dodgeWindow = false, dodgeDirection = null;
+let punchTimer = null, gameTimer = null;
+
+const dadPhrases = [
+  "ОТ КОМПА ОТЫДИ, СУКА!",
+  "ДОТА ЕБАННАЯ ОПЯТЬ?!",
+  "Я ТЕБЕ СЕЙЧАС УШИ ОТОРВУ!",
+  "ВЫКЛЮЧАЙ НЕМЕДЛЕННО!",
+  "ТЫ ЧЕ, СОВСЕМ ЕБАНУЛСЯ?!",
+  "БАЛЯТЬ, ОЧКОДЕН!",
+  "УРОКИ ДЕЛАЛ?! НЕТ?!"
+];
+
+// Простые звуки
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(freq, dur, type = 'square', vol = 0.1) {
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.value = vol;
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start();
+  o.stop(audioCtx.currentTime + dur);
+}
 
 function updateUI() {
-  scoreEl.textContent = `Золото: ${gold} | Время: ${time}с`;
+  scoreEl.textContent = `Золото: \( {gold} | Комбо: x \){combo} | Время: ${time}с`;
   healthFill.style.width = health + '%';
-  healthText.textContent = `Здоровье: ${health}%`;
-  if (health <= 0) healthText.textContent = 'Здоровье: 0% - ОТПИЗДИЛИ!';
+  healthText.textContent = `Здоровье: ${Math.max(0, health)}%`;
+}
+
+function farm() {
+  if (!gameRunning) return;
+  gold += 4 * combo;
+  updateUI();
+  message.textContent = 'Фармишь... +золото';
+  beep(400 + Math.random()*200, 0.05, 'square', 0.08);
+}
+
+function tryDodge(dir) {
+  if (!gameRunning || !dodgeWindow) return;
+  if (dir === dodgeDirection) {
+    dodgeWindow = false;
+    combo = Math.min(combo + 1, 8);
+    gold += 15 * combo;
+    message.textContent = `УВЕРНУЛСЯ! Комбо x${combo}`;
+    message.style.color = '#4caf50';
+    beep(800, 0.12, 'sine', 0.15);
+    updateUI();
+  }
 }
 
 function startGame() {
-  health = 100;
-  gold = 0;
-  time = 0;
-  gameRunning = true;
-  dadHere = false;
-  dodgeWindow = false;
-  dad.style.left = '900px';
+  health = 100; gold = 0; time = 0; combo = 1;
+  gameRunning = true; dadHere = false; dodgeWindow = false;
+  dad.style.left = '105%';
   punch.style.display = 'none';
   startBtn.classList.add('hidden');
   restartBtn.classList.add('hidden');
-  message.textContent = 'Фарми ПРОБЕЛОМ! Батя на подходе...';
+  message.textContent = 'Фарми! Батя скоро придёт...';
   updateUI();
 
   gameTimer = setInterval(() => {
     if (!gameRunning) return;
     time++;
     updateUI();
-    if (time === 8 && !dadHere) {
-      enterDad();
-    }
-    if (time >= 60 && health > 0 && gameRunning) {
-      gameOver(true);
-    }
+    if (time === 6 && !dadHere) enterDad();
+    if (time >= 70 && health > 0) gameOver(true);
   }, 1000);
 }
 
 function enterDad() {
   dadHere = true;
-  message.textContent = 'БАЛЯ! Батя зашёл в комнату! Уворачивайся стрелками!';
-  dad.style.left = '480px';
-  setTimeout(() => {
-    if (gameRunning) startPunching();
-  }, 2000);
+  message.textContent = dadPhrases[Math.floor(Math.random() * dadPhrases.length)];
+  message.style.color = '#ff9800';
+  dad.style.left = '48%';
+  beep(150, 0.3, 'sawtooth', 0.2);
+  setTimeout(() => { if (gameRunning) startPunching(); }, 1800);
 }
 
-function startPunching() {
-  if (!gameRunning) return;
-  schedulePunch();
-}
+function startPunching() { if (gameRunning) schedulePunch(); }
 
 function schedulePunch() {
   if (!gameRunning || health <= 0) return;
-  const delay = 1500 + Math.random() * 2000;
-  punchTimer = setTimeout(() => {
-    if (!gameRunning) return;
-    doPunch();
-  }, delay);
+  const delay = 1200 + Math.random() * 1800;
+  punchTimer = setTimeout(doPunch, delay);
 }
 
 function doPunch() {
   if (!gameRunning) return;
   dodgeWindow = true;
   dodgeDirection = Math.random() > 0.5 ? 'left' : 'right';
-  message.textContent = dodgeDirection === 'left' ? '← УВОРАЧИВАЙСЯ ВЛЕВО!' : '→ УВОРАЧИВАЙСЯ ВПРАВО!';
-  message.style.color = '#ff4444';
-
+  message.textContent = dodgeDirection === 'left' ? '← УВОРАЧИВАЙСЯ ВЛЕВО!' : 'УВОРАЧИВАЙСЯ ВПРАВО →';
+  message.style.color = '#ff1744';
   punch.style.display = 'block';
-  punch.style.left = '250px';
-  punch.style.bottom = '200px';
+  punch.style.left = '22%';
+  punch.style.bottom = '28%';
+  beep(180, 0.15, 'square', 0.25);
 
   setTimeout(() => {
     punch.style.display = 'none';
-    if (dodgeWindow && gameRunning) {
-      takeHit();
-    }
+    if (dodgeWindow && gameRunning) takeHit();
     dodgeWindow = false;
     message.style.color = 'white';
-    if (gameRunning && health > 0) {
-      schedulePunch();
-    }
-  }, 800);
+    if (gameRunning && health > 0) schedulePunch();
+  }, 700);
 }
 
 function takeHit() {
-  health -= 25;
-  if (health < 0) health = 0;
+  health -= 22;
+  combo = 1;
   nerd.classList.add('shake');
-  setTimeout(() => nerd.classList.remove('shake'), 300);
-  message.textContent = 'БАХ! Батя врезал тебе!';
+  setTimeout(() => nerd.classList.remove('shake'), 350);
+  message.textContent = dadPhrases[Math.floor(Math.random() * dadPhrases.length)];
+  beep(100, 0.25, 'sawtooth', 0.3);
   updateUI();
-  if (health <= 0) {
-    gameOver(false);
-  }
+  if (health <= 0) gameOver(false);
 }
 
 function gameOver(survived) {
   gameRunning = false;
   clearInterval(gameTimer);
   clearTimeout(punchTimer);
-  dodgeWindow = false;
   if (survived) {
-    message.textContent = `Ты выжил ${time} секунд и нафармил ${gold} золота! Но батя всё равно сказал выключить комп.`;
+    message.textContent = `Выжил ${time}с! Золото: ${gold}. Батя всё равно орёт.`;
+    message.style.color = '#4caf50';
   } else {
-    message.textContent = `Батя отпиздил тебя за ${time} секунд! Дота проиграна. Иди делать уроки, очкоден!`;
+    message.textContent = `ОТПИЗДИЛИ за ${time}с. Золото: ${gold}. Иди делай уроки.`;
+    message.style.color = '#ff1744';
   }
   restartBtn.classList.remove('hidden');
 }
 
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', e => {
   if (!gameRunning) return;
-  if (e.code === 'Space') {
-    e.preventDefault();
-    gold += 5;
-    updateUI();
-    message.textContent = 'Фармишь золото в Доте...';
-  }
-  if (dodgeWindow) {
-    const key = e.key.toLowerCase();
-    if ((dodgeDirection === 'left' && (key === 'arrowleft' || key === 'a')) ||
-        (dodgeDirection === 'right' && (key === 'arrowright' || key === 'd'))) {
-      dodgeWindow = false;
-      message.textContent = 'Увернулся! Батя промахнулся!';
-      message.style.color = '#44ff44';
-      gold += 10;
-      updateUI();
-    }
-  }
+  if (e.code === 'Space') { e.preventDefault(); farm(); }
+  if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') tryDodge('left');
+  if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') tryDodge('right');
 });
 
-startBtn.addEventListener('click', startGame);
-restartBtn.addEventListener('click', startGame);
+farmBtn.onclick = farm;
+farmBtn.ontouchstart = e => { e.preventDefault(); farm(); };
+leftBtn.onclick = () => tryDodge('left');
+leftBtn.ontouchstart = e => { e.preventDefault(); tryDodge('left'); };
+rightBtn.onclick = () => tryDodge('right');
+rightBtn.ontouchstart = e => { e.preventDefault(); tryDodge('right'); };
+
+startBtn.onclick = startGame;
+restartBtn.onclick = startGame;
 
 updateUI();
 </script>
